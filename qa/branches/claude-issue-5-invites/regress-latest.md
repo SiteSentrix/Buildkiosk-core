@@ -1,6 +1,6 @@
 # QA latest: BuildKiosk regression (smoke)
 
-Generated 2026-11-30T08:20:08Z · commit 3bbab6ea7ef6 · smoke suite · 1 s
+Generated 2026-11-30T08:33:16Z · commit 096c968569de · smoke suite · 1 s
 
 The real `buildkiosk` program, started on a throwaway data folder with the fictional demo company and driven over HTTP like a person (sign in, pages, forms, uploads, downloads). No production data; no secrets printed.
 
@@ -28,14 +28,14 @@ No earlier report to compare with.
 
 | Check | Time |
 |---|---|
-| boot › the demo company is created from the command line | 0.2 s |
+| boot › the demo company is created from the command line | 0.1 s |
+| routes › subcontractor: every page in the route table answers without a server error | 0.1 s |
+| routes › project engineer: every page in the route table answers without a server error | 0.1 s |
+| access › anonymous: every private page sends the visitor to sign in | 0.1 s |
+| routes › project manager: every page in the route table answers without a server error | 0.1 s |
 | boot › the server starts on a free port and answers | 0.1 s |
-| routes › admin: every page in the route table answers without a server error | 0.0 s |
-| routes › project manager: every page in the route table answers without a server error | 0.0 s |
-| routes › superintendent: every page in the route table answers without a server error | 0.0 s |
-| routes › project engineer: every page in the route table answers without a server error | 0.0 s |
-| routes › subcontractor: every page in the route table answers without a server error | 0.0 s |
-| routes › owner and design team: every page in the route table answers without a server error | 0.0 s |
+| routes › superintendent: every page in the route table answers without a server error | 0.1 s |
+| routes › owner and design team: every page in the route table answers without a server error | 0.1 s |
 
 ## Slowest requests (of 2856)
 
@@ -43,9 +43,9 @@ No earlier report to compare with.
 |---|---|---|
 | POST /login (admin) | 303 | 0.0 s |
 | POST /login (project manager) | 303 | 0.0 s |
+| POST /login (subcontractor) | 303 | 0.0 s |
 | POST /login (superintendent) | 303 | 0.0 s |
 | POST /login (project engineer) | 303 | 0.0 s |
-| POST /login (subcontractor) | 303 | 0.0 s |
 | POST /login (owner and design team) | 303 | 0.0 s |
 | POST /login (anonymous) | 303 | 0.0 s |
 | POST /login (anonymous) | 401 | 0.0 s |
@@ -55,9 +55,9 @@ No earlier report to compare with.
 | Area | Check | Tag | Result | Time | Detail |
 |---|---|---|---|---|---|
 | suite | the page reader understands forms and links | @smoke | pass | 0.0 s | forms, selects, checkboxes, buttons and links |
-| boot | the demo company is created from the command line | @smoke | pass | 0.2 s | Demo company created in /tmp/buildkiosk-regress-2891/data. |
+| boot | the demo company is created from the command line | @smoke | pass | 0.1 s | Demo company created in /tmp/buildkiosk-regress-2869/data. |
 | boot | an API token is made for every role from the command line | @smoke | pass | 0.0 s | 6 tokens |
-| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:44419 |
+| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:46837 |
 | boot | the sign-in page answers | @smoke | pass | 0.0 s | 200 |
 | sign-in | admin signs in | @smoke | pass | 0.0 s | ada@example.com |
 | sign-in | project manager signs in | @smoke | pass | 0.0 s | priya.raman@example.com |
@@ -69,13 +69,13 @@ No earlier report to compare with.
 | sign-in | a wrong password is refused | @smoke | pass | 0.0 s | 401 |
 | safety | a sign-in without the form token is refused (CSRF) | @smoke | pass | 0.0 s | 403 |
 | projects | the demo projects are listed on the home page | @smoke | pass | 0.0 s | projects [2, 1] |
-| routes | admin: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×125, 303×5, 404×104 |
-| routes | project manager: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×116, 303×7, 404×111 |
-| routes | superintendent: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×100, 303×7, 404×127 |
-| routes | project engineer: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×100, 303×7, 404×127 |
-| routes | subcontractor: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×69, 303×7, 404×158 |
-| routes | owner and design team: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×76, 303×7, 404×151 |
-| access | anonymous: every private page sends the visitor to sign in | @smoke | pass | 0.0 s | 221 private pages |
+| routes | admin: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×125, 303×5, 404×104 |
+| routes | project manager: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×116, 303×7, 404×111 |
+| routes | superintendent: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×100, 303×7, 404×127 |
+| routes | project engineer: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×100, 303×7, 404×127 |
+| routes | subcontractor: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×69, 303×7, 404×158 |
+| routes | owner and design team: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×76, 303×7, 404×151 |
+| access | anonymous: every private page sends the visitor to sign in | @smoke | pass | 0.1 s | 221 private pages |
 | access | subcontractor: company admin pages are refused | @smoke | pass | 0.0 s | /settings, /admin/backups, /admin/email |
 | access | owner and design team: company admin pages are refused | @smoke | pass | 0.0 s | /settings, /admin/backups, /admin/email |
 | access | project engineer: company admin pages are refused | @smoke | pass | 0.0 s | /settings, /admin/backups, /admin/email |
