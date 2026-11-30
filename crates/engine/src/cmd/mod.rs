@@ -6,6 +6,7 @@
 
 pub mod company;
 pub mod directory;
+pub mod invite;
 pub mod meta;
 pub mod notification;
 pub mod perm;
@@ -136,6 +137,7 @@ const MODULES: &[&[CommandSpec]] = &[
     company::COMMANDS,
     directory::COMMANDS,
     perm::COMMANDS,
+    invite::COMMANDS,
     prequal::COMMANDS,
     signing::COMMANDS,
     prequal_portal::COMMANDS,

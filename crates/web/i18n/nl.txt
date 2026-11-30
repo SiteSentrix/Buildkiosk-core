@@ -374,6 +374,7 @@ Can sign in	Kan inloggen
 Can sign in (needs an email)	Kan inloggen (e-mailadres nodig)
 Cancel	Annuleren
 Cancel a prequalification link by {}	Prekwalificatielink geannuleerd door {}
+Cancel a project invitation by {}	Projectuitnodiging geannuleerd door {}
 Cancel bid link by {}	Biedlink annuleren door {}
 Cancelled	Geannuleerd
 Caption	Bijschrift
@@ -1072,6 +1073,7 @@ Insurance expires	Verzekering verloopt
 Interior	Interieur
 Interior rough-in	Ruwbouw interieur
 Invite	Uitnodigen
+Invite an outside person to a project by {}	Externe persoon uitgenodigd voor een project door {}
 Invite {}	{} uitnodigen
 Invited	Uitgenodigd
 Invoice	Factuur
@@ -2119,6 +2121,7 @@ Send	Verzenden
 Send a company a prequalification link by {}	Prekwalificatielink naar een bedrijf gestuurd door {}
 Send a link	Een link sturen
 Send a prequalification link again by {}	Prekwalificatielink opnieuw gestuurd door {}
+Send a project invitation again by {}	Projectuitnodiging opnieuw gestuurd door {}
 Send a test email	Testmail verzenden
 Send again	Opnieuw versturen
 Send back	Terugsturen
