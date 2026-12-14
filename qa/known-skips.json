@@ -4,7 +4,7 @@
     {
       "check": "upgrade › the previous release's data folder opens with this build",
       "reason": "no published release yet to upgrade from; the first release tag makes this check run (regress.yml downloads the previous release's Linux build)",
-      "expires": "2026-12-16",
+      "expires": "2026-12-28",
       "issue": 46
     }
   ]
