@@ -1,14 +1,10 @@
 # QA latest: BuildKiosk regression (release)
 
-Generated 2026-12-17T09:45:41Z · commit f2b73824dda4 · release suite · 4 s
+Generated 2026-12-17T22:11:43Z · commit 9042ed16b700 · release suite · 4 s
 
 The real `buildkiosk` program, started on a throwaway data folder with the fictional demo company and driven over HTTP like a person (sign in, pages, forms, uploads, downloads). No production data; no secrets printed.
 
-**Gate: FAIL.** 105 passed, 0 failed, 0 known (quarantined, filed), 1 skipped.
-
-## What fails the gate
-
-- known-skip `upgrade › the previous release's data folder opens with this build` expired on 2026-12-01: fix the check or renew it with a reason
+**Gate: PASS.** 105 passed, 0 failed, 0 known (quarantined, filed), 1 skipped.
 
 ## New failures since the last run
 
@@ -39,36 +35,36 @@ None.
 
 | Check | Time |
 |---|---|
-| uploads › every upload route refuses a file over its size limit without a server error or a change | 1.6 s |
-| boot › the demo company is created from the command line | 0.2 s |
+| uploads › every upload route refuses a file over its size limit without a server error or a change | 1.8 s |
 | routes › admin: made-up and malformed ids never cause a server error | 0.2 s |
-| sign-in › repeated wrong passwords are slowed down | 0.1 s |
+| boot › the demo company is created from the command line | 0.2 s |
+| sign-in › repeated wrong passwords are slowed down | 0.2 s |
 | boot › the server starts on a free port and answers | 0.1 s |
 | data › the server starts again on the same data (behind HTTPS: --secure-cookies) | 0.1 s |
 | uploads › a file over 25 MB is refused without a server error | 0.1 s |
-| routes › admin: every page in the route table answers without a server error | 0.1 s |
+| routes › project manager: every page in the route table answers without a server error | 0.1 s |
 
 ## Slowest requests (of 5496)
 
 | Request | Status | Time |
 |---|---|---|
-| POST /prequalification/1/upload (admin) | 303 | 0.0 s |
 | POST /projects/2/rfis/8/upload (project manager) | 303 | 0.0 s |
-| POST /login (admin) | 303 | 0.0 s |
 | POST /login (admin (after restart)) | 303 | 0.0 s |
+| POST /login (admin) | 303 | 0.0 s |
 | POST /login (project manager) | 303 | 0.0 s |
-| POST /projects/2/drawings/upload-set (admin) | 303 | 0.0 s |
-| POST /login (anonymous) | 401 | 0.0 s |
-| POST /login (project engineer) | 303 | 0.0 s |
+| POST /prequalification/1/upload (admin) | 303 | 0.0 s |
+| POST /projects/2/daily-logs/3/upload (admin) | 303 | 0.0 s |
+| POST /projects/2/bidding/1/upload (admin) | 303 | 0.0 s |
+| POST /login (subcontractor) | 303 | 0.0 s |
 
 ## Every check
 
 | Area | Check | Tag | Result | Time | Detail |
 |---|---|---|---|---|---|
 | suite | the page reader understands forms and links | @smoke | pass | 0.0 s | forms, selects, checkboxes, buttons and links |
-| boot | the demo company is created from the command line | @smoke | pass | 0.2 s | Demo company created in /tmp/buildkiosk-regress-7683/data. |
+| boot | the demo company is created from the command line | @smoke | pass | 0.2 s | Demo company created in /tmp/buildkiosk-regress-7562/data. |
 | boot | an API token is made for every role from the command line | @smoke | pass | 0.0 s | 6 tokens |
-| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:45381 |
+| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:41267 |
 | boot | the sign-in page answers | @smoke | pass | 0.0 s | 200 |
 | sign-in | admin signs in | @smoke | pass | 0.0 s | ada@example.com |
 | sign-in | project manager signs in | @smoke | pass | 0.0 s | priya.raman@example.com |
@@ -82,10 +78,10 @@ None.
 | projects | the demo projects are listed on the home page | @smoke | pass | 0.0 s | projects [2, 1] |
 | routes | admin: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×125, 303×5, 404×104 |
 | routes | project manager: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×116, 303×7, 404×111 |
-| routes | superintendent: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×100, 303×7, 404×127 |
-| routes | project engineer: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×100, 303×7, 404×127 |
-| routes | subcontractor: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×69, 303×7, 404×158 |
-| routes | owner and design team: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×76, 303×7, 404×151 |
+| routes | superintendent: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×100, 303×7, 404×127 |
+| routes | project engineer: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×100, 303×7, 404×127 |
+| routes | subcontractor: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×69, 303×7, 404×158 |
+| routes | owner and design team: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×76, 303×7, 404×151 |
 | routes | admin: made-up and malformed ids never cause a server error | @release | pass | 0.2 s | no server errors |
 | access | anonymous: every private page sends the visitor to sign in | @smoke | pass | 0.0 s | 221 private pages |
 | access | subcontractor: company admin pages are refused | @smoke | pass | 0.0 s | /settings, /admin/backups, /admin/email |
@@ -148,12 +144,12 @@ None.
 | safety | an uploaded web page is served as a download, never as a live page | @release | pass | 0.0 s | attachment + nosniff |
 | tools | forms: make a template and start a form from it | @release | pass | 0.0 s | form_template.create → form.create (/projects/2/forms/1?ok=Start%20form%3A%20done.) |
 | tools | prequalification: add a record for a company | @release | pass | 0.0 s | /prequalification?ok=Save%20prequalification%3A%20done. |
-| uploads | every upload route refuses a file over its size limit without a server error or a change | @release | pass | 1.6 s | 34 upload routes refused an over-size file |
+| uploads | every upload route refuses a file over its size limit without a server error or a change | @release | pass | 1.8 s | 34 upload routes refused an over-size file |
 | uploads | every upload route either refuses a web page or serves it back only as a download | @release | pass | 0.1 s | 34 routes; 24 took the file and serve files only as downloads |
 | api | a command with an API token works; without one it is refused | @release | pass | 0.0 s | 200 with, 401 without |
 | api | a subcontractor's token cannot add people to the company | @release | pass | 0.0 s | 403 |
 | api | MCP over HTTP answers initialize with a token | @release | pass | 0.0 s | initialize ok |
-| sign-in | repeated wrong passwords are slowed down | @release | pass | 0.1 s | 429 after repeated failures |
+| sign-in | repeated wrong passwords are slowed down | @release | pass | 0.2 s | 429 after repeated failures |
 | sign-in | signing out ends the session (the old cookie no longer works) | @release | pass | 0.0 s | old cookie refused |
 | access | a record opened under another project is not found | @release | pass | 0.0 s | RFI 8 under project 1: not found |
 | safety | every form post without its CSRF token is refused and changes nothing | @smoke | pass | 0.0 s | 80 post routes refused |
@@ -170,6 +166,6 @@ None.
 | boot | the restarted server was still running at the end | @release | pass | 0.0 s | yes |
 | safety | no panics in the server log (after the restart) | @smoke | pass | 0.0 s | 1 log lines |
 | safety | the server log shows no password, token or session cookie (after the restart) | @smoke | pass | 0.0 s | clean |
-| upgrade | the previous release's data folder opens with this build | @release | skip | 0.0 s | no previous release program (BK_REGRESS_PREV_BIN) (known: #43, until 2026-12-01: no published release yet to upgrade from; the first release tag makes this check run (regress.yml downloads the previous release's Linux build)) |
+| upgrade | the previous release's data folder opens with this build | @release | skip | 0.0 s | no previous release program (BK_REGRESS_PREV_BIN) (known: #46, until 2026-12-28: no published release yet to upgrade from; the first release tag makes this check run (regress.yml downloads the previous release's Linux build)) |
 
 Known-failing checks live in `qa/known-skips.json` (reason, issue, expiry of at most two weeks); see `docs/qa.md`.
