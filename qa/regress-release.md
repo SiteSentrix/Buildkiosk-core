@@ -1,6 +1,6 @@
 # QA latest: BuildKiosk regression (release)
 
-Generated 2026-12-20T09:17:08Z · commit 9042ed16b700 · release suite · 5 s
+Generated 2026-12-21T10:27:35Z · commit 9042ed16b700 · release suite · 4 s
 
 The real `buildkiosk` program, started on a throwaway data folder with the fictional demo company and driven over HTTP like a person (sign in, pages, forms, uploads, downloads). No production data; no secrets printed.
 
@@ -35,36 +35,36 @@ None.
 
 | Check | Time |
 |---|---|
-| uploads › every upload route refuses a file over its size limit without a server error or a change | 1.4 s |
-| boot › the demo company is created from the command line | 0.4 s |
-| loops › daily log: create, edit, attach, submit (journal checked each step) | 0.2 s |
-| tools › forms: make a template and start a form from it | 0.2 s |
-| imports › observations: import a CSV file, then find the lines in the CSV export | 0.2 s |
-| loops › prime contract: create with a line, approve (journal checked) | 0.2 s |
-| tools › bidding: create, open, edit, attach | 0.2 s |
+| uploads › every upload route refuses a file over its size limit without a server error or a change | 1.7 s |
 | routes › admin: made-up and malformed ids never cause a server error | 0.2 s |
+| boot › the demo company is created from the command line | 0.2 s |
+| sign-in › repeated wrong passwords are slowed down | 0.2 s |
+| boot › the server starts on a free port and answers | 0.1 s |
+| data › the server starts again on the same data (behind HTTPS: --secure-cookies) | 0.1 s |
+| uploads › a file over 25 MB is refused without a server error | 0.1 s |
+| uploads › every upload route either refuses a web page or serves it back only as a download | 0.1 s |
 
 ## Slowest requests (of 5496)
 
 | Request | Status | Time |
 |---|---|---|
-| POST /projects/2/observations/import (admin) | 303 | 0.2 s |
-| POST /do/prime_contract.approve (admin) | 303 | 0.2 s |
-| POST /projects/2/bidding/1/upload (project manager) | 303 | 0.2 s |
-| POST /do/form_template.create (admin) | 303 | 0.2 s |
-| POST /projects/2/daily-logs/3/save (superintendent) | 303 | 0.2 s |
-| POST /projects/2/transmittals/3/upload (project manager) | 303 | 0.1 s |
-| POST /projects/2/action-plans/1/upload (admin) | 303 | 0.1 s |
-| POST /projects/2/observations/5/upload (project manager) | 303 | 0.1 s |
+| POST /projects/2/rfis/8/upload (project manager) | 303 | 0.0 s |
+| POST /projects/2/action-plans/1/upload (admin) | 303 | 0.0 s |
+| POST /prequalification/1/upload (admin) | 303 | 0.0 s |
+| POST /login (admin (after restart)) | 303 | 0.0 s |
+| POST /login (admin) | 303 | 0.0 s |
+| POST /login (project manager) | 303 | 0.0 s |
+| POST /projects/2/commitments/5/upload (admin) | 303 | 0.0 s |
+| POST /login (anonymous) | 401 | 0.0 s |
 
 ## Every check
 
 | Area | Check | Tag | Result | Time | Detail |
 |---|---|---|---|---|---|
 | suite | the page reader understands forms and links | @smoke | pass | 0.0 s | forms, selects, checkboxes, buttons and links |
-| boot | the demo company is created from the command line | @smoke | pass | 0.4 s | Demo company created in /tmp/buildkiosk-regress-2832/data. |
-| boot | an API token is made for every role from the command line | @smoke | pass | 0.1 s | 6 tokens |
-| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:38995 |
+| boot | the demo company is created from the command line | @smoke | pass | 0.2 s | Demo company created in /tmp/buildkiosk-regress-3077/data. |
+| boot | an API token is made for every role from the command line | @smoke | pass | 0.0 s | 6 tokens |
+| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:41513 |
 | boot | the sign-in page answers | @smoke | pass | 0.0 s | 200 |
 | sign-in | admin signs in | @smoke | pass | 0.0 s | ada@example.com |
 | sign-in | project manager signs in | @smoke | pass | 0.0 s | priya.raman@example.com |
@@ -79,9 +79,9 @@ None.
 | routes | admin: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×125, 303×5, 404×104 |
 | routes | project manager: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×116, 303×7, 404×111 |
 | routes | superintendent: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×100, 303×7, 404×127 |
-| routes | project engineer: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×100, 303×7, 404×127 |
+| routes | project engineer: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×100, 303×7, 404×127 |
 | routes | subcontractor: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×69, 303×7, 404×158 |
-| routes | owner and design team: every page in the route table answers without a server error | @smoke | pass | 0.0 s | 234 routes: 200×76, 303×7, 404×151 |
+| routes | owner and design team: every page in the route table answers without a server error | @smoke | pass | 0.1 s | 234 routes: 200×76, 303×7, 404×151 |
 | routes | admin: made-up and malformed ids never cause a server error | @release | pass | 0.2 s | no server errors |
 | access | anonymous: every private page sends the visitor to sign in | @smoke | pass | 0.0 s | 221 private pages |
 | access | subcontractor: company admin pages are refused | @smoke | pass | 0.0 s | /settings, /admin/backups, /admin/email |
@@ -102,26 +102,26 @@ None.
 | crawl | owner and design team: every link shown opens (no 4xx, no "not found" page) | @release | pass | 0.0 s | 304 pages |
 | loops | RFI: create, edit, attach, respond, close (journal checked each step) | @smoke | pass | 0.0 s | RFI 7: rfi.create → rfi.update → rfi.attach → rfi.respond → rfi.close |
 | loops | punch list: create, edit, attach, finish (journal checked each step) | @smoke | pass | 0.0 s | item 7: punch.create → punch.update → punch.attach → punch.complete |
-| loops | daily log: create, edit, attach, submit (journal checked each step) | @smoke | pass | 0.2 s | log 3: daily_log.create → daily_log.update → daily_log.attach → daily_log.submit |
+| loops | daily log: create, edit, attach, submit (journal checked each step) | @smoke | pass | 0.0 s | log 3: daily_log.create → daily_log.update → daily_log.attach → daily_log.submit |
 | access | admin: the tools its permission template allows open, the others are refused | @smoke | pass | 0.0 s | 29 tools open, 0 refused |
 | access | project manager: the tools its permission template allows open, the others are refused | @smoke | pass | 0.0 s | 29 tools open, 0 refused |
 | access | superintendent: the tools its permission template allows open, the others are refused | @smoke | pass | 0.0 s | 29 tools open, 0 refused |
 | access | project engineer: the tools its permission template allows open, the others are refused | @smoke | pass | 0.0 s | 29 tools open, 0 refused |
 | access | subcontractor: the tools its permission template allows open, the others are refused | @smoke | pass | 0.0 s | 18 tools open, 11 refused |
 | access | owner and design team: the tools its permission template allows open, the others are refused | @smoke | pass | 0.0 s | 21 tools open, 8 refused |
-| tools | submittals: create, open, edit, attach | @release | pass | 0.1 s | submittals 5: submittal.create → edit (no change) → submittal.attach |
-| tools | observations: create, open, edit, attach | @release | pass | 0.1 s | observations 5: observation.create → edit (no change) → observation.attach |
+| tools | submittals: create, open, edit, attach | @release | pass | 0.0 s | submittals 5: submittal.create → edit (no change) → submittal.attach |
+| tools | observations: create, open, edit, attach | @release | pass | 0.0 s | observations 5: observation.create → edit (no change) → observation.attach |
 | tools | tasks: create, open, edit, attach | @release | pass | 0.0 s | tasks 1: task.create → edit (no change) → task.attach |
 | tools | incidents: create, open, edit, attach | @release | pass | 0.0 s | incidents 1: incident.create → edit (no change) → incident.attach |
-| tools | meetings: create, open, edit, attach | @release | pass | 0.1 s | meetings 3: meeting.create → edit → meeting.attach |
-| tools | transmittals: create, open, edit, attach | @release | pass | 0.1 s | transmittals 3: transmittal.create → edit → transmittal.attach |
+| tools | meetings: create, open, edit, attach | @release | pass | 0.0 s | meetings 3: meeting.create → edit → meeting.attach |
+| tools | transmittals: create, open, edit, attach | @release | pass | 0.0 s | transmittals 3: transmittal.create → edit → transmittal.attach |
 | tools | correspondence: create, open, edit, attach | @release | pass | 0.0 s | correspondence 1: correspondence.create → edit → correspondence.attach |
 | tools | action-plans: create, open, edit, attach | @release | pass | 0.0 s | action-plans 1: action_plan.create → edit → action_plan.attach |
 | tools | inspections: create, open, edit, attach | @release | pass | 0.0 s | inspections 3: inspection.create → edit (no change) → inspection.attach |
 | tools | commitments: create, open, edit, attach | @release | pass | 0.0 s | commitments 5: commitment.create → edit (no change) → commitment.attach |
 | tools | change-events: create, open, edit, attach | @release | pass | 0.0 s | change-events 1: change_event.create → edit (no change) |
 | tools | prime-contracts: create, open, edit, attach | @release | pass | 0.0 s | prime-contracts 1: prime_contract.create → edit (no change) |
-| tools | bidding: create, open, edit, attach | @release | pass | 0.2 s | bidding 1: bid_package.create → edit → bid_package.attach |
+| tools | bidding: create, open, edit, attach | @release | pass | 0.0 s | bidding 1: bid_package.create → edit → bid_package.attach |
 | tools | estimating: create, open, edit, attach | @release | pass | 0.0 s | estimating 1: estimate.create → edit |
 | tools | drawings: upload a sheet, open it and its viewer page | @release | pass | 0.0 s | sheet 9; view.png 404 |
 | tools | schedule: add a task | @release | pass | 0.0 s | schedule.add |
@@ -129,27 +129,27 @@ None.
 | loops | observations: comment on an item (journal checked) | @release | pass | 0.0 s | observation 6: create → comment, shown on the page |
 | loops | submittal: create, send for review, reviewer approves, close (journal checked) | @release | pass | 0.0 s | submittal 6: create+open → review (approved) → close |
 | loops | commitment change order: create with a line, approve (journal checked) | @release | pass | 0.0 s | change-orders 1: create → commitment_change.approve |
-| loops | prime contract: create with a line, approve (journal checked) | @release | pass | 0.2 s | prime-contracts 2: create → prime_contract.approve |
+| loops | prime contract: create with a line, approve (journal checked) | @release | pass | 0.0 s | prime-contracts 2: create → prime_contract.approve |
 | loops | prime change order: create with a line, approve (journal checked) | @release | pass | 0.0 s | prime-change-orders 1: create → prime_change.approve |
 | exports | every CSV export downloads as CSV | @release | pass | 0.0 s | 17 exports |
 | exports | a spreadsheet formula typed into an RFI is defused in the CSV | @release | pass | 0.0 s | written as '=1+2… |
 | imports | schedule exchange file: export from one project, import into the other | @release | pass | 0.0 s | 4359 bytes round-tripped |
 | imports | budget: export the CSV, import it into the other project | @release | pass | 0.0 s | budget.import |
 | imports | punch-list: import a CSV file, then find the lines in the CSV export | @release | pass | 0.0 s | punch.import, then in punch-list.csv |
-| imports | observations: import a CSV file, then find the lines in the CSV export | @release | pass | 0.2 s | observation.import, then in observations.csv |
+| imports | observations: import a CSV file, then find the lines in the CSV export | @release | pass | 0.0 s | observation.import, then in observations.csv |
 | imports | submittals: import a CSV file, then find the lines in the CSV export | @release | pass | 0.0 s | submittal.import, then in submittals.csv |
 | imports | schedule exchange (.xer) file: tasks from one project's export imported into the other | @release | pass | 0.0 s | 10 tasks round-tripped |
 | uploads | a file over 25 MB is refused without a server error | @release | pass | 0.1 s | answered 303 The upload failed or the file is larger than 25 MB. |
 | uploads | a photo upload must be an image | @release | pass | 0.0 s | POST /projects/2/photos/upload refused: Photos must be JPEG, PNG, GIF or WebP pictures. |
 | safety | an uploaded web page is served as a download, never as a live page | @release | pass | 0.0 s | attachment + nosniff |
-| tools | forms: make a template and start a form from it | @release | pass | 0.2 s | form_template.create → form.create (/projects/2/forms/1?ok=Start%20form%3A%20done.) |
+| tools | forms: make a template and start a form from it | @release | pass | 0.0 s | form_template.create → form.create (/projects/2/forms/1?ok=Start%20form%3A%20done.) |
 | tools | prequalification: add a record for a company | @release | pass | 0.0 s | /prequalification?ok=Save%20prequalification%3A%20done. |
-| uploads | every upload route refuses a file over its size limit without a server error or a change | @release | pass | 1.4 s | 34 upload routes refused an over-size file |
-| uploads | every upload route either refuses a web page or serves it back only as a download | @release | pass | 0.2 s | 34 routes; 24 took the file and serve files only as downloads |
+| uploads | every upload route refuses a file over its size limit without a server error or a change | @release | pass | 1.7 s | 34 upload routes refused an over-size file |
+| uploads | every upload route either refuses a web page or serves it back only as a download | @release | pass | 0.1 s | 34 routes; 24 took the file and serve files only as downloads |
 | api | a command with an API token works; without one it is refused | @release | pass | 0.0 s | 200 with, 401 without |
 | api | a subcontractor's token cannot add people to the company | @release | pass | 0.0 s | 403 |
 | api | MCP over HTTP answers initialize with a token | @release | pass | 0.0 s | initialize ok |
-| sign-in | repeated wrong passwords are slowed down | @release | pass | 0.1 s | 429 after repeated failures |
+| sign-in | repeated wrong passwords are slowed down | @release | pass | 0.2 s | 429 after repeated failures |
 | sign-in | signing out ends the session (the old cookie no longer works) | @release | pass | 0.0 s | old cookie refused |
 | access | a record opened under another project is not found | @release | pass | 0.0 s | RFI 8 under project 1: not found |
 | safety | every form post without its CSRF token is refused and changes nothing | @smoke | pass | 0.0 s | 80 post routes refused |
