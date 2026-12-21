@@ -3,6 +3,7 @@
 _Updated every session; under 40 lines. Longer history is in the ROADMAP progress log._
 
 ## Last task
+- 2026-11-30: #5 part 1 of 3: project invitations (`invite.create`, `.resend`, `.revoke`, `.list`; project admins only; link never stored). Next: part 2 emailing and accept page, part 3 QA story.
 - 2026-11-04: #33 `Authenticator` wired into `/login` (`App::with_authenticator`); auth change, needs-review.
 - 2026-11-04: #34 `CommandGuard` in the engine (`App::with_command_guard`) and `Tenants::remove`.
 - 2026-11-04: #32 regression tools as a library (`crates/regress-kit`); stories unchanged.

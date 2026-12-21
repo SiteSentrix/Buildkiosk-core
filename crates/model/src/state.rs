@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 use crate::ModelError;
 use crate::directory::{Company, DistributionGroup, Person, Vendor};
 use crate::notification::Notification;
-use crate::perm::{PermissionTemplate, ProjectMember};
+use crate::perm::{PermissionTemplate, ProjectInvitation, ProjectMember};
 use crate::project::{CostCode, Project};
 use crate::rfi::Rfi;
 use crate::table::{Table, TableChange, TableData};
@@ -137,6 +137,7 @@ tables! {
     templates: PermissionTemplate,
     projects: Project,
     members: ProjectMember,
+    invitations: ProjectInvitation,
     cost_codes: CostCode,
     rfis: Rfi,
     // -- project management

@@ -11,6 +11,7 @@ use crate::project::Project;
 use crate::record;
 use crate::state::CompanyState;
 use crate::tool::{Level, Scope, Tool};
+use buildkiosk_core::Date;
 
 /// A named set of levels per tool ("Superintendent", "Subcontractor"…), given to people on the
 /// company (for company tools) and on each project they join (for project tools).
@@ -57,6 +58,42 @@ pub struct ProjectMember {
     pub removed: Option<Stamp>,
 }
 record!(ProjectMember, "project_member", project);
+
+/// An invitation for an outside person (subcontractor, architect, owner, consultant) to join one project with a role.
+/// The emailed link is worked out by the server from its secret and is never stored, so nothing here (or in the
+/// journal) can open it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ProjectInvitation {
+    pub id: Id<ProjectInvitation>,
+    pub project: Id<Project>,
+    /// Where the link is sent (lower case).
+    pub email: String,
+    /// The role the person gets on the project ("Subcontractor", "Architect").
+    pub role: String,
+    /// The permission template they get on the project, if one was chosen.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub template: Option<Id<PermissionTemplate>>,
+    /// Bumped when the link is sent again, which makes the earlier link stop working.
+    #[serde(default)]
+    pub generation: u32,
+    /// The link stops working after this day; none means until it is cancelled.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expires: Option<Date>,
+    pub created: Stamp,
+    /// When the server emailed the current link; none while it still has to be sent.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sent: Option<Stamp>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revoked: Option<Stamp>,
+}
+record!(ProjectInvitation, "project_invitation", project);
+
+impl ProjectInvitation {
+    /// Whether the link can still be used on `today` (not cancelled, not past its last day).
+    pub fn active(&self, today: Date) -> bool {
+        self.revoked.is_none() && self.expires.is_none_or(|e| today <= e)
+    }
+}
 
 /// The current (not removed) membership of `person` on `project`.
 pub fn membership(state: &CompanyState, project: Id<Project>, person: Id<Person>) -> Option<&ProjectMember> {

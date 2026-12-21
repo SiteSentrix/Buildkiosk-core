@@ -374,6 +374,7 @@ Can sign in	Peut se connecter
 Can sign in (needs an email)	Peut se connecter (nécessite un e-mail)
 Cancel	Annuler
 Cancel a prequalification link by {}	Lien de préqualification annulé par {}
+Cancel a project invitation by {}	Invitation au projet annulée par {}
 Cancel bid link by {}	Annuler le lien de soumission par {}
 Cancelled	Annulé
 Caption	Légende
@@ -1072,6 +1073,7 @@ Insurance expires	Expiration de l'assurance
 Interior	Intérieur
 Interior rough-in	Gros œuvre intérieur
 Invite	Inviter
+Invite an outside person to a project by {}	Personne extérieure invitée à un projet par {}
 Invite {}	Inviter {}
 Invited	Invité
 Invoice	Facture
@@ -2119,6 +2121,7 @@ Send	Envoyer
 Send a company a prequalification link by {}	Lien de préqualification envoyé à une entreprise par {}
 Send a link	Envoyer un lien
 Send a prequalification link again by {}	Lien de préqualification renvoyé par {}
+Send a project invitation again by {}	Invitation au projet renvoyée par {}
 Send a test email	Envoyer un e-mail de test
 Send again	Renvoyer
 Send back	Renvoyer

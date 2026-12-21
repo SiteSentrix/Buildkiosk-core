@@ -38,6 +38,8 @@ The ranked work list is [`docs/gaps.md`](docs/gaps.md).
    13. More UI languages, up to 12 (#17). 14. Installable phone app with offline read (#18).
 
 ## Progress log
+
+- 2026-11-30: #5 part 1 of 3: invitations for outside people to one project (`invite.create`, `invite.resend`, `invite.revoke`, `invite.list`): email, role (Subcontractor, Architect, Owner, Consultant), optional permission template and last day; Project admins only; ids from other projects answer not found. The emailed link is not stored. Not done: sending the email, the accept page and account creation, the QA story.
 - 2026-11-04: Sign-in: the `Authenticator` hook is wired (`App::with_authenticator`): asked after the rate limit and before the local password; the default (none) keeps local passwords only (#33).
 - 2026-11-04: Engine: an optional `CommandGuard` is asked before every changing command from every entry point (refusal = `Forbidden`); server: `App::with_command_guard`, and `Tenants::remove` closes a company and stops its timed work without a restart (#34).
 - 2026-11-04: QA: the regression suite's report, known-skips rules, HTTP client, page reader and server launcher moved into the `buildkiosk-regress-kit` library crate so other suites can reuse them; the stories, report and rules are unchanged (#32).

@@ -374,6 +374,7 @@ Can sign in
 Can sign in (needs an email)
 Cancel
 Cancel a prequalification link by {}
+Cancel a project invitation by {}
 Cancel bid link by {}
 Cancelled
 Caption
@@ -1072,6 +1073,7 @@ Insurance expires
 Interior
 Interior rough-in
 Invite
+Invite an outside person to a project by {}
 Invite {}
 Invited
 Invoice
@@ -2119,6 +2121,7 @@ Send
 Send a company a prequalification link by {}
 Send a link
 Send a prequalification link again by {}
+Send a project invitation again by {}
 Send a test email
 Send again
 Send back
