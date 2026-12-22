@@ -12,19 +12,17 @@ repository never knows it exists and never imports from it. The split and the ex
 [`docs/core-vs-enterprise.md`](docs/core-vs-enterprise.md). Never commit secrets, customer data, `.env` files or
 code from any private product; the `public-guard` CI job (`.github/scripts/public-guard.sh`) fails on them.
 
-It replaces an earlier TypeScript app by the same owner: port its behaviour (re-derive it in Rust), never its code,
-text, tests or assets, and never anything in it that came from another vendor (see Clean-room).
+It replaces an earlier TypeScript app by the same owner: re-derive its behaviour in Rust, never its code, text, tests or assets.
 
 **Scope (owner decision, 2026-11-04): every real feature of the original BuildKiosk that one company needs on its own server.**
 Build them in the order of [`ROADMAP.md`](ROADMAP.md) "Upcoming" and [`docs/gaps.md`](docs/gaps.md), with our own look
 and wording; the open feature issues are the work list. In scope for this core: inviting outside people with
 per-project roles, owner and subcontractor portals, field clock, safety, equipment, materials, closeout, workflows and
 custom fields, sharing documents by link, two-factor sign-in, webhooks, more languages and an installable phone app.
-Out of scope here: hosting many companies, anything that crosses company lines, billing, integrations with paid outside
-services (these belong to a separate private product; see [`docs/core-vs-enterprise.md`](docs/core-vs-enterprise.md)),
-and demo-grade ideas that were never real features (blockchain, AR/VR, IoT or digital twin, random-data "predictive"
-pages, carbon/ESG, access-control or other vendor connectors). Keep it simple: one tool at a time, finished end to
-end (engine, tests, pages, and a story in the QA regression suite) before the next.
+Out of scope here: multi-company hosting, anything crossing company lines, billing, paid outside integrations (see
+[`docs/core-vs-enterprise.md`](docs/core-vs-enterprise.md)), and demo-grade ideas that were never real features
+(blockchain, AR/VR, IoT, random-data "predictive" pages, carbon/ESG, vendor connectors). One tool at a time, finished
+end to end (engine, tests, pages, a QA regression story) before the next.
 
 ## Start every session here
 1. Read [`ROADMAP.md`](ROADMAP.md) ("Honest assessment" first), then [`STATUS.md`](STATUS.md), then the task: a
@@ -38,10 +36,7 @@ end (engine, tests, pages, and a story in the QA regression suite) before the ne
 3. Stop and ask (unattended: comment on the issue and move on) only for the owner's decisions: licensing,
    branding, public-facing copy, pricing, deleting data, auth/security changes, new paid services, publishing,
    anything that touches production.
-4. Sessions run up to 10 queue tasks (the keep-going Stop hook). To stop early, create `.claude/state/STOP`.
-
-`plan/` is gitignored (local notes only).
-
+4. Sessions run up to 10 queue tasks (keep-going Stop hook); to stop early create `.claude/state/STOP`. `plan/` is gitignored.
 ## Commit authorship
 Commits are authored by **Bruce Wattendorf** (`git config user.name "Bruce Wattendorf"`,
 `git config user.email "bwattendorf@gmail.com"`, or `--author="Bruce Wattendorf <bwattendorf@gmail.com>"`); the
@@ -143,42 +138,12 @@ Commits are authored by **Bruce Wattendorf** (`git config user.name "Bruce Watte
   `nosniff`. Never log passwords, tokens or session cookies.
 - **Quality gates** before every commit: `cargo xtask ci` (fmt, clippy -D warnings including the no-panic lints,
   tests, assets, brands, cleanroom, licenses, layers, wasm). One task id per commit (`T4.2: submittal workflow`).
-
-## Running and looking at the app
-- `cargo run -p buildkiosk -- demo --data ./demo-data` creates a demo company with sample projects (all fictional:
-  never use real companies' names), then `cargo run -p buildkiosk -- serve --data ./demo-data --bind 127.0.0.1:8080`
-  and sign in at `http://127.0.0.1:8080` (the demo prints its sign-in).
-- `buildkiosk run --data DIR --company SLUG --as EMAIL|system COMMAND '{json params}'` runs any command;
-  `buildkiosk commands` lists them; `buildkiosk mcp --data DIR --company SLUG --as EMAIL` is the MCP server
-  (see [`docs/api.md`](docs/api.md)).
-- **For UI work, look at the result**: take a screenshot with the preinstalled headless Chromium
-  (`chromium --headless --screenshot=/tmp/shot.png --window-size=1280,900 URL`; sign in first or use a page that
-  doesn't need it) and read the PNG, at desktop and phone widths. Page tests in `crates/web` render pages to HTML and
-  assert on them without a browser.
-- Shell gotcha in some environments: `mv`/`cp` are aliased interactive — use `/bin/mv -f` / `/bin/cp -f`.
-- Parallel agents: separate `CARGO_TARGET_DIR` per agent (or a git worktree each); edit only the files you own;
-  register new modules and tables under your area's `// --` marker so merges stay clean. Delete your target dir when
-  you finish.
-
-## Roadmap and progress docs
-- [`ROADMAP.md`](ROADMAP.md): stage, what exists by area, upcoming, progress log.
-- [`docs/gaps.md`](docs/gaps.md): every known shortfall, ranked; the work list.
-- [`docs/architecture.md`](docs/architecture.md), [`docs/development.md`](docs/development.md),
-  [`docs/api.md`](docs/api.md), [`docs/deployment.md`](docs/deployment.md),
-  [`docs/bidder-portal.md`](docs/bidder-portal.md).
-
-When a task lands, update in the same commit: the gap entry in `docs/gaps.md` if it closed or shrank, and the
-ROADMAP's "Where we are" table, "Upcoming" list and progress log. Update each touched doc's status line.
-- Say what was measured and what is estimated; never claim a number you did not measure.
-- Keep the README's pre-release note and its tool tables in step with the ROADMAP headline and what ships (a tool or a major capability that lands gets a line in the README's tables).
+## Running the app, progress docs, hooks
+Detail moved to [`docs/agent-reference.md`](docs/agent-reference.md): how to run the demo and take screenshots,
+which progress docs to update in the same PR (`ROADMAP.md`, `docs/gaps.md`, README tables; say what was measured vs estimated),
+and the `.claude/` hooks (they block destructive commands and edits to `.env*`, keys, `LICENSE-*` and `Cargo.lock`).
 
 ## Project map
 `crates/` the workspace (layers in `docs/architecture.md`; extension traits in `crates/core/src/ext.rs`) ·
 `xtask/` the gate (`cargo xtask ci`) and its checks · `docs/` design and user docs · `contrib/` service, Docker and
 signing files · `.github/` CI (`ci.yml`: gate + public-guard; `release.yml`) · `.claude/` Claude Code hooks.
-
-## Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`)
-Block destructive commands (rm -rf outside build dirs, force-push, hard reset on main, edits that disable CI) and
-edits to `.env*`, keys, `LICENSE-*` and `Cargo.lock` (unless the task is a dependency change: say so, then
-`touch .claude/state/allow-lockfile`); `rustfmt` the edited `.rs` file; the Stop hook runs `cargo fmt --check`
-and then the keep-going logic. All hooks fail open (log to `.claude/state/hook.log`).
