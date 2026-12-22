@@ -37,7 +37,6 @@ end to end (engine, tests, pages, a QA regression story) before the next.
    branding, public-facing copy, pricing, deleting data, auth/security changes, new paid services, publishing,
    anything that touches production.
 4. Sessions run up to 10 queue tasks (keep-going Stop hook); to stop early create `.claude/state/STOP`. `plan/` is gitignored.
-
 ## Commit authorship
 Commits are authored by **Bruce Wattendorf** (`git config user.name "Bruce Wattendorf"`,
 `git config user.email "bwattendorf@gmail.com"`, or `--author="Bruce Wattendorf <bwattendorf@gmail.com>"`); the
