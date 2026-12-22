@@ -51,6 +51,8 @@ guard() {
   local range=${GUARD_RANGE:-HEAD} line email
   while IFS= read -r line; do
     email=$(printf '%s' "${line##* <}" | tr -d '>' | tr '[:upper:]' '[:lower:]')
+    # Dependabot's own commits are allowed (they only touch dependency files; the guard still scans every file).
+    case "$email" in *"dependabot[bot]@users.noreply.github.com") continue ;; esac
     case "$ALLOWED_AUTHORS" in
       *" $email "*) ;;
       *) err "commit by someone other than the owner: $line" ;;
@@ -79,7 +81,9 @@ self_test() {
   mk "$tmp/token" bwattendorf@gmail.com cfg.toml "token = \"gh""p_$(printf 'a%.0s' {1..36})\""
   mk "$tmp/path" bwattendorf@gmail.com "enter""prise.rs" "fn main() {}"
   mk "$tmp/author" someone@example.com README.md "construction management"
+  mk "$tmp/dependabot" 49699333+dependabot[bot]@users.noreply.github.com README.md "construction management"
   if (GUARD_RANGE=HEAD guard "$tmp/clean"); then echo "self-test: clean repo passes"; else echo "self-test: clean repo FAILED"; ok=1; fi
+  if (GUARD_RANGE=HEAD guard "$tmp/dependabot" >/dev/null 2>&1); then echo "self-test: dependabot author passes"; else echo "self-test: dependabot author FAILED"; ok=1; fi
   for case in name vendor key env token path author; do
     if (GUARD_RANGE=HEAD guard "$tmp/$case" >/dev/null 2>&1); then
       echo "self-test: '$case' was NOT caught"; ok=1

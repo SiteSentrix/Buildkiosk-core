@@ -1,0 +1,22 @@
+# Grouped, so related packages move in one pull request. Crew Chief's daily merge lands patch and minor updates only.
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: daily
+    open-pull-requests-limit: 5
+    groups:
+      web-stack:
+        patterns: ["axum*", "tokio*", "hyper*", "tower*", "maud*"]
+      serde:
+        patterns: ["serde*"]
+      patch-updates:
+        update-types: ["patch"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
