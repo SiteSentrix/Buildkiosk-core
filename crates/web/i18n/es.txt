@@ -453,6 +453,8 @@ Click to place the markup	Haz clic para colocar la anotación
 Click where the arrow points.	Haz clic donde apunta la flecha.
 Click where the arrow starts.	Haz clic donde empieza la flecha.
 Click where the words go.	Haz clic donde van las palabras.
+Clock in by {}	Fichar entrada por {}
+Clock out by {}	Fichar salida por {}
 Close	Cerrar
 Close RFI	Cerrar RFI
 Close RFI by {}	Cerrar RFI por {}

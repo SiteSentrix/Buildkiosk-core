@@ -453,6 +453,8 @@ Click to place the markup	Klik om de markering te plaatsen
 Click where the arrow points.	Klik waar de pijl naartoe wijst.
 Click where the arrow starts.	Klik waar de pijl begint.
 Click where the words go.	Klik waar de tekst komt.
+Clock in by {}	Inklokken door {}
+Clock out by {}	Uitklokken door {}
 Close	Sluiten
 Close RFI	RFI sluiten
 Close RFI by {}	RFI sluiten door {}

@@ -453,6 +453,8 @@ Click to place the markup	Cliquez pour placer l'annotation
 Click where the arrow points.	Cliquez là où pointe la flèche.
 Click where the arrow starts.	Cliquez là où commence la flèche.
 Click where the words go.	Cliquez là où placer le texte.
+Clock in by {}	Pointer l'arrivée par {}
+Clock out by {}	Pointer le départ par {}
 Close	Clôturer
 Close RFI	Clôturer la RFI
 Close RFI by {}	Clôturer la RFI par {}

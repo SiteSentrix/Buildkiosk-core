@@ -13,7 +13,7 @@ use buildkiosk_model::directory::Person;
 use buildkiosk_model::finance::DirectCost;
 use buildkiosk_model::project::CostType;
 use buildkiosk_model::project::{CostCode, Project};
-use buildkiosk_model::timesheet::{Crew, OvertimeRules, PayRate, TimeEntry, TimeStatus};
+use buildkiosk_model::timesheet::{ClockPunch, Crew, OvertimeRules, PayRate, TimeEntry, TimeStatus};
 use buildkiosk_model::{CompanyState, Level, Tool};
 use serde_json::{Value, json};
 
@@ -123,6 +123,30 @@ pub const COMMANDS: &[CommandSpec] = &[
         "project: project id; from: YYYY-MM-DD; to?: YYYY-MM-DD (default: six days after from); default_cost_code?: cost code id for hours with no code (approved hours not posted before become one labour direct cost per cost code; every person needs a pay rate)",
         post_costs,
     ),
+    CommandSpec::mutate(
+        "clock.in",
+        "Clock in",
+        Tool::Timesheets,
+        Access::Project(Level::Standard),
+        "project: project id; cost_code?: cost code id; note?: text (starts your shift; you can be clocked in on one project at a time)",
+        clock_in,
+    ),
+    CommandSpec::mutate(
+        "clock.out",
+        "Clock out",
+        Tool::Timesheets,
+        Access::Project(Level::Standard),
+        "project: project id; note?: text (ends your open shift and logs it as a draft entry, rounded to the nearest tenth of an hour, at least 0.1; shifts over 16 hours are refused: log those by hand)",
+        clock_out,
+    ),
+    CommandSpec::query(
+        "clock.status",
+        "Clock status",
+        Tool::Timesheets,
+        Access::Project(Level::Read),
+        "project?: project id (your open shift, or everyone's open shifts for an admin)",
+        clock_status,
+    ),
     CommandSpec::query(
         "timesheet.list",
         "List hours",
@@ -136,6 +160,9 @@ pub const COMMANDS: &[CommandSpec] = &[
 const MAX_BATCH: usize = 500;
 const MAX_CREW: usize = 100;
 const MAX_RATE_CENTS: i64 = 1_000_000;
+/// Longest shift the clock turns into hours by itself (someone forgot to clock out).
+const MAX_SHIFT_MS: i64 = 16 * 3_600_000;
+const TENTH_MS: i64 = 360_000;
 
 fn is_admin(ctx: &impl Read, project: Id<Project>) -> bool {
     ctx.level(project, Tool::Timesheets) == Level::Admin
@@ -803,4 +830,101 @@ fn post_costs(ctx: &mut Ctx<'_>, p: &Params<'_>) -> Result<Value> {
         made.push(id);
     }
     Ok(json!({ "posted": lines.len(), "direct_costs": made, "amount": amount }))
+}
+
+fn open_punch(state: &CompanyState, person: Id<Person>) -> Option<&ClockPunch> {
+    state.clock_punches.iter().find(|c| c.person == person && c.ended.is_none() && c.deleted.is_none())
+}
+
+fn clock_in(ctx: &mut Ctx<'_>, p: &Params<'_>) -> Result<Value> {
+    let project: Id<Project> = p.id("project")?;
+    let person = ctx.person().ok_or_else(|| EngineError::forbidden("a shift belongs to a person"))?;
+    if let Some(open) = open_punch(ctx.state, person) {
+        return Err(EngineError::conflict(format!("you are already clocked in (since {}): clock out first", open.started.rfc3339())));
+    }
+    let cost_code: Option<Id<CostCode>> = p.opt_id("cost_code")?;
+    if let Some(c) = cost_code {
+        usable_code(ctx.state, project, c)?;
+    }
+    let note = p.line_or_empty("note", text::SHORT)?;
+    let id = ctx.state.clock_punches.alloc();
+    let created = ctx.stamp();
+    ctx.state.clock_punches.put(ClockPunch {
+        id,
+        project,
+        person,
+        started: ctx.at,
+        ended: None,
+        cost_code,
+        note,
+        entry: None,
+        created,
+        deleted: None,
+    });
+    Ok(json!({ "id": id, "started": ctx.at.rfc3339() }))
+}
+
+fn clock_out(ctx: &mut Ctx<'_>, p: &Params<'_>) -> Result<Value> {
+    let person = ctx.person().ok_or_else(|| EngineError::forbidden("a shift belongs to a person"))?;
+    let project: Id<Project> = p.id("project")?;
+    let Some(punch) = open_punch(ctx.state, person).filter(|c| c.project == project).cloned() else {
+        return Err(EngineError::conflict("you are not clocked in on this project"));
+    };
+    let ms = ctx.at.millis().saturating_sub(punch.started.millis()).max(0);
+    if ms > MAX_SHIFT_MS {
+        return Err(EngineError::conflict("that shift is over 16 hours: log the hours by hand and ask an admin to remove the open shift"));
+    }
+    let tenths = u32::try_from((ms + TENTH_MS / 2) / TENTH_MS).unwrap_or(1).max(1);
+    let date = punch.started.date_at(ctx.state.utc_offset());
+    if day_total(ctx, punch.project, person, date, None).saturating_add(tenths) > 240 {
+        return Err(EngineError::conflict("that makes more than 24 hours on one day"));
+    }
+    let mut description = punch.note.clone();
+    let extra = p.line_or_empty("note", text::SHORT)?;
+    if !extra.is_empty() {
+        if !description.is_empty() {
+            description.push_str("; ");
+        }
+        description.push_str(&extra);
+    }
+    let description: String = description.chars().take(text::SHORT).collect();
+    let stamp = ctx.stamp();
+    let entry = ctx.state.time_entries.alloc();
+    ctx.state.time_entries.put(TimeEntry {
+        id: entry,
+        project: punch.project,
+        person,
+        date,
+        tenths,
+        cost_code: punch.cost_code,
+        description,
+        status: TimeStatus::Draft,
+        returned_note: String::new(),
+        submitted: None,
+        approved: None,
+        posted: None,
+        created: stamp,
+        updated: stamp,
+        deleted: None,
+    });
+    let at = ctx.at;
+    ctx.state.clock_punches.update(punch.id, |c| {
+        c.ended = Some(at);
+        c.entry = Some(entry);
+    });
+    Ok(json!({ "id": punch.id, "entry": entry, "hours_tenths": tenths }))
+}
+
+fn clock_status(v: &View<'_>, p: &Params<'_>) -> Result<Value> {
+    let project: Option<Id<Project>> = p.opt_id("project")?;
+    let all = project.is_some_and(|pr| view_level(v.state, v.actor, pr) == Level::Admin);
+    let open: Vec<&ClockPunch> = v
+        .state
+        .clock_punches
+        .iter()
+        .filter(|c| c.ended.is_none() && c.deleted.is_none())
+        .filter(|c| project.is_none_or(|pr| c.project == pr))
+        .filter(|c| all || Some(c.person) == v.person())
+        .collect();
+    json(&open)
 }
