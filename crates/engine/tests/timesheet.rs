@@ -211,3 +211,51 @@ fn read_level_sees_own_hours_and_changes_nothing() {
     w.err(sub, "timesheet.submit", json!({"project": p, "from": "2026-10-12"}));
     w.assert_replay();
 }
+
+#[test]
+fn clock_in_and_out_makes_a_draft_entry() {
+    let mut w = World::new();
+    let p = w.project("Riverside Clinic");
+    let q = w.project("Harbor Lofts");
+    let sup = w.member(p, "Sue", "Super", "Superintendent");
+    let concrete = w.engine.state().cost_codes.iter().find(|c| c.code == "03-300").unwrap().id.raw();
+
+    assert_eq!(w.ok(sup, "clock.status", json!({"project": p})).as_array().unwrap().len(), 0);
+    w.err(sup, "clock.out", json!({"project": p}));
+    w.ok(sup, "clock.in", json!({"project": p, "cost_code": concrete, "note": "Footings"}));
+    assert_eq!(w.ok(sup, "clock.status", json!({"project": p})).as_array().unwrap().len(), 1);
+    w.err(sup, "clock.in", json!({"project": p}));
+    // Another project: not a member, and the wrong project can't close the shift.
+    w.err(sup, "clock.in", json!({"project": q}));
+    w.err(sup, "clock.out", json!({"project": q}));
+
+    w.clock += 2 * 3_600_000 + 20 * 60_000; // 2 h 20 min (+ the minutes the commands took)
+    let out = w.ok(sup, "clock.out", json!({"project": p, "note": "done"}));
+    let tenths = out["hours_tenths"].as_u64().unwrap();
+    assert!((23..=25).contains(&tenths), "{tenths}");
+    let e = w.engine.state().time_entries.iter().next().unwrap().clone();
+    assert_eq!((e.status, e.tenths as u64), (TimeStatus::Draft, tenths));
+    assert_eq!(e.description, "Footings; done");
+    assert_eq!(e.cost_code.unwrap().raw(), concrete);
+    assert_eq!(w.ok(sup, "clock.status", json!({"project": p})).as_array().unwrap().len(), 0);
+    w.err(sup, "clock.out", json!({"project": p}));
+    // The draft goes through the normal submit step.
+    w.ok(sup, "timesheet.submit", json!({"project": p, "from": e.date.to_string()}));
+    w.assert_replay();
+}
+
+#[test]
+fn a_forgotten_shift_is_refused_and_an_admin_sees_open_shifts() {
+    let mut w = World::new();
+    let p = w.project("Riverside Clinic");
+    let pm = w.member(p, "Paula", "Manager", "Project manager");
+    let sup = w.member(p, "Sue", "Super", "Superintendent");
+    let eng = w.member(p, "Eli", "Engineer", "Project engineer");
+    w.ok(sup, "clock.in", json!({"project": p}));
+    w.ok(eng, "clock.in", json!({"project": p}));
+    assert_eq!(w.ok(pm, "clock.status", json!({"project": p})).as_array().unwrap().len(), 2);
+    assert_eq!(w.ok(sup, "clock.status", json!({"project": p})).as_array().unwrap().len(), 1);
+    w.clock += 17 * 3_600_000;
+    w.err(sup, "clock.out", json!({"project": p}));
+    assert!(w.engine.state().time_entries.iter().next().is_none());
+}

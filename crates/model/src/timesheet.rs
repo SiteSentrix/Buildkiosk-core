@@ -1,6 +1,6 @@
 //! Timesheets: hours people worked on a project, by day, submitted for approval.
 
-use buildkiosk_core::{Date, Id, Money, Percent};
+use buildkiosk_core::{Date, Id, Money, Percent, Timestamp};
 use serde::{Deserialize, Serialize};
 
 use crate::common::Stamp;
@@ -99,3 +99,26 @@ pub struct Crew {
     pub deleted: Option<Stamp>,
 }
 record!(Crew, "crew", trash, project);
+
+/// One clock-in: a person's shift on a project, open until they clock out. Clocking out turns it
+/// into a draft [`TimeEntry`] for the day the shift started.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ClockPunch {
+    pub id: Id<ClockPunch>,
+    pub project: Id<Project>,
+    pub person: Id<Person>,
+    pub started: Timestamp,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ended: Option<Timestamp>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cost_code: Option<Id<CostCode>>,
+    #[serde(default)]
+    pub note: String,
+    /// The draft hours made when the person clocked out.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub entry: Option<Id<TimeEntry>>,
+    pub created: Stamp,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub deleted: Option<Stamp>,
+}
+record!(ClockPunch, "clock_punch", trash, project);

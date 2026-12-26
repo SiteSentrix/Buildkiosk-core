@@ -38,6 +38,7 @@ The ranked work list is [`docs/gaps.md`](docs/gaps.md).
    13. More UI languages, up to 12 (#17). 14. Installable phone app with offline read (#18).
 
 ## Progress log
+- 2026-12-26: Timesheets: a clock for your own shift (`clock.in`, `clock.out`, `clock.status`); clocking out logs a draft entry, rounded to a tenth of an hour. Slice 1 of the field clock (#8); the phone page, geofence and approval are next.
 - 2026-11-04: Sign-in: the `Authenticator` hook is wired (`App::with_authenticator`): asked after the rate limit and before the local password; the default (none) keeps local passwords only (#33).
 - 2026-11-04: Engine: an optional `CommandGuard` is asked before every changing command from every entry point (refusal = `Forbidden`); server: `App::with_command_guard`, and `Tenants::remove` closes a company and stops its timed work without a restart (#34).
 - 2026-11-04: QA: the regression suite's report, known-skips rules, HTTP client, page reader and server launcher moved into the `buildkiosk-regress-kit` library crate so other suites can reuse them; the stories, report and rules are unchanged (#32).

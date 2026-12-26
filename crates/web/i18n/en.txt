@@ -453,6 +453,8 @@ Click to place the markup
 Click where the arrow points.
 Click where the arrow starts.
 Click where the words go.
+Clock in by {}
+Clock out by {}
 Close
 Close RFI
 Close RFI by {}

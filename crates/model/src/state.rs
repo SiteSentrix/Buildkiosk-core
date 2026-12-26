@@ -26,7 +26,7 @@ use crate::schedule::{HolidayList, ScheduleBaseline, ScheduleTask};
 use crate::spec::SpecSection;
 use crate::submittal::Submittal;
 use crate::task::Task;
-use crate::timesheet::{Crew, PayRate, TimeEntry};
+use crate::timesheet::{ClockPunch, Crew, PayRate, TimeEntry};
 use crate::transmittal::Transmittal;
 
 // -- quality and safety
@@ -166,6 +166,7 @@ tables! {
     time_entries: TimeEntry,
     pay_rates: PayRate,
     crews: Crew,
+    clock_punches: ClockPunch,
     schedule_tasks: ScheduleTask,
     holiday_lists: HolidayList,
     schedule_baselines: ScheduleBaseline,
