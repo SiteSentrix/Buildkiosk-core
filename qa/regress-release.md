@@ -1,6 +1,6 @@
 # QA latest: BuildKiosk regression (release)
 
-Generated 2026-12-26T09:48:33Z · commit 9042ed16b700 · release suite · 3 s
+Generated 2026-12-27T10:09:21Z · commit 9042ed16b700 · release suite · 3 s
 
 The real `buildkiosk` program, started on a throwaway data folder with the fictional demo company and driven over HTTP like a person (sign in, pages, forms, uploads, downloads). No production data; no secrets printed.
 
@@ -49,22 +49,22 @@ None.
 | Request | Status | Time |
 |---|---|---|
 | POST /projects/2/rfis/8/upload (project manager) | 303 | 0.0 s |
-| POST /prequalification/1/upload (admin) | 303 | 0.0 s |
-| POST /login (admin) | 303 | 0.0 s |
 | POST /login (admin (after restart)) | 303 | 0.0 s |
+| POST /login (admin) | 303 | 0.0 s |
 | POST /login (project manager) | 303 | 0.0 s |
-| POST /login (admin (sign-out)) | 303 | 0.0 s |
+| POST /projects/2/documents/3/upload (admin) | 303 | 0.0 s |
+| POST /prequalification/1/upload (admin) | 303 | 0.0 s |
 | POST /login (anonymous) | 401 | 0.0 s |
-| POST /login (anonymous) | 401 | 0.0 s |
+| POST /login (superintendent) | 303 | 0.0 s |
 
 ## Every check
 
 | Area | Check | Tag | Result | Time | Detail |
 |---|---|---|---|---|---|
 | suite | the page reader understands forms and links | @smoke | pass | 0.0 s | forms, selects, checkboxes, buttons and links |
-| boot | the demo company is created from the command line | @smoke | pass | 0.1 s | Demo company created in /tmp/buildkiosk-regress-3297/data. |
+| boot | the demo company is created from the command line | @smoke | pass | 0.1 s | Demo company created in /tmp/buildkiosk-regress-3061/data. |
 | boot | an API token is made for every role from the command line | @smoke | pass | 0.0 s | 6 tokens |
-| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:36199 |
+| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:34249 |
 | boot | the sign-in page answers | @smoke | pass | 0.0 s | 200 |
 | sign-in | admin signs in | @smoke | pass | 0.0 s | ada@example.com |
 | sign-in | project manager signs in | @smoke | pass | 0.0 s | priya.raman@example.com |
