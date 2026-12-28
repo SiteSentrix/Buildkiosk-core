@@ -1,6 +1,6 @@
 # QA latest: BuildKiosk regression (release)
 
-Generated 2026-12-27T10:09:21Z · commit 9042ed16b700 · release suite · 3 s
+Generated 2026-12-28T11:16:13Z · commit 9042ed16b700 · release suite · 3 s
 
 The real `buildkiosk` program, started on a throwaway data folder with the fictional demo company and driven over HTTP like a person (sign in, pages, forms, uploads, downloads). No production data; no secrets printed.
 
@@ -41,30 +41,30 @@ None.
 | sign-in › repeated wrong passwords are slowed down | 0.1 s |
 | boot › the server starts on a free port and answers | 0.1 s |
 | data › the server starts again on the same data (behind HTTPS: --secure-cookies) | 0.1 s |
-| uploads › a file over 25 MB is refused without a server error | 0.0 s |
-| routes › admin: every page in the route table answers without a server error | 0.0 s |
+| uploads › a file over 25 MB is refused without a server error | 0.1 s |
+| routes › project manager: every page in the route table answers without a server error | 0.0 s |
 
 ## Slowest requests (of 5496)
 
 | Request | Status | Time |
 |---|---|---|
 | POST /projects/2/rfis/8/upload (project manager) | 303 | 0.0 s |
-| POST /login (admin (after restart)) | 303 | 0.0 s |
 | POST /login (admin) | 303 | 0.0 s |
-| POST /login (project manager) | 303 | 0.0 s |
-| POST /projects/2/documents/3/upload (admin) | 303 | 0.0 s |
+| POST /login (admin (after restart)) | 303 | 0.0 s |
 | POST /prequalification/1/upload (admin) | 303 | 0.0 s |
+| POST /login (project manager) | 303 | 0.0 s |
+| POST /projects/2/correspondence/1/upload (admin) | 303 | 0.0 s |
+| POST /projects/2/forms/1/upload (admin) | 303 | 0.0 s |
 | POST /login (anonymous) | 401 | 0.0 s |
-| POST /login (superintendent) | 303 | 0.0 s |
 
 ## Every check
 
 | Area | Check | Tag | Result | Time | Detail |
 |---|---|---|---|---|---|
 | suite | the page reader understands forms and links | @smoke | pass | 0.0 s | forms, selects, checkboxes, buttons and links |
-| boot | the demo company is created from the command line | @smoke | pass | 0.1 s | Demo company created in /tmp/buildkiosk-regress-3061/data. |
+| boot | the demo company is created from the command line | @smoke | pass | 0.1 s | Demo company created in /tmp/buildkiosk-regress-2982/data. |
 | boot | an API token is made for every role from the command line | @smoke | pass | 0.0 s | 6 tokens |
-| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:34249 |
+| boot | the server starts on a free port and answers | @smoke | pass | 0.1 s | 127.0.0.1:32965 |
 | boot | the sign-in page answers | @smoke | pass | 0.0 s | 200 |
 | sign-in | admin signs in | @smoke | pass | 0.0 s | ada@example.com |
 | sign-in | project manager signs in | @smoke | pass | 0.0 s | priya.raman@example.com |
@@ -139,7 +139,7 @@ None.
 | imports | observations: import a CSV file, then find the lines in the CSV export | @release | pass | 0.0 s | observation.import, then in observations.csv |
 | imports | submittals: import a CSV file, then find the lines in the CSV export | @release | pass | 0.0 s | submittal.import, then in submittals.csv |
 | imports | schedule exchange (.xer) file: tasks from one project's export imported into the other | @release | pass | 0.0 s | 10 tasks round-tripped |
-| uploads | a file over 25 MB is refused without a server error | @release | pass | 0.0 s | answered 303 The upload failed or the file is larger than 25 MB. |
+| uploads | a file over 25 MB is refused without a server error | @release | pass | 0.1 s | answered 303 The upload failed or the file is larger than 25 MB. |
 | uploads | a photo upload must be an image | @release | pass | 0.0 s | POST /projects/2/photos/upload refused: Photos must be JPEG, PNG, GIF or WebP pictures. |
 | safety | an uploaded web page is served as a download, never as a live page | @release | pass | 0.0 s | attachment + nosniff |
 | tools | forms: make a template and start a form from it | @release | pass | 0.0 s | form_template.create → form.create (/projects/2/forms/1?ok=Start%20form%3A%20done.) |
