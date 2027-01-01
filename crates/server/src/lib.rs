@@ -16,6 +16,8 @@ mod route_list;
 pub mod s3;
 mod sign_portal;
 mod tenants;
+#[allow(dead_code)] // wired into routes in a later slice of #16
+mod webhook;
 mod xlsx;
 mod zip;
 
